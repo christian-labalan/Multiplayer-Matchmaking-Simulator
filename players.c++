@@ -13,6 +13,18 @@ void divider() {
     std::cout << "|" << std::endl;
 }
 
+class PlayerManager{
+    private:
+        std::unordered_map<int, Player> Player_management;
+
+    public:
+        PlayerManager() {
+
+        };
+    
+        void add_Player(const)
+}
+
 class Player{
     private:
         int ID;
@@ -76,16 +88,17 @@ int main() {
     // P3.show();
     // P4.show();
 
-    std::unordered_map<int, Player> lobby;
-    lobby.insert({1001, P1});
-    lobby.insert({1002, P2});
-    lobby.insert({1003, P3});
-    lobby.insert({1004, P4});
+    std::unordered_map<int, Player> Player_management;
 
-    // lobby[1003].show();
-    auto player = lobby.find(1003);
+    // Adding Players to the system
+    Player_management.insert({1001, P1});
+    Player_management.insert({1002, P2});
+    Player_management.insert({1003, P3});
+    Player_management.insert({1004, P4});
 
-    if (player != lobby.end()) {
+    auto player = Player_management.find(1003);
+
+    if (player != Player_management.end()) {
         player->second.show();
     }
     
