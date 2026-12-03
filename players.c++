@@ -61,6 +61,10 @@ class Player{
             std::cout << "Region: " << Region << std::endl;
             divider();
         }
+
+        int getID() const {
+            return ID;
+        }
 };
 
 // Central Management System for all the users
@@ -70,12 +74,31 @@ class ManagementSystem{
 
     public:
         ManagementSystem() {
-
         };
     
-        void add_player(const Player& player);
-        void remove_player(int ID);
-        void search_player_by_ID(int ID);
+        void add_player(const Player& player) {
+            Player_management.insert({player.getID(), player});
+
+            std::cout << "ID: " << player.getID() << " added in the system.\n";
+        }
+        
+        void remove_player(int ID) {
+            Player_management.erase({ID});
+
+            std::cout << "ID: " << ID << " removed from the system.\n";
+        }
+
+
+        void search_player_by_ID(int ID) {
+            auto searched_player = Player_management.find(ID);
+
+            if (searched_player != Player_management.end()) {
+                std::cout << "ID: " << ID << " found.\n";
+                searched_player->second.show();
+            } else {
+                std::cout << "ID: " << ID << " not found.\n";
+            }
+        };
         void update_player(int ID);
         void display_player();
 };
@@ -99,19 +122,25 @@ int main() {
     // P3.show();
     // P4.show();
 
-    std::unordered_map<int, Player> Player_management;
+    // std::unordered_map<int, Player> Player_management;
 
-    // Adding Players to the system
-    Player_management.insert({1001, P1});
-    Player_management.insert({1002, P2});
-    Player_management.insert({1003, P3});
-    Player_management.insert({1004, P4});
+    // // Adding Players to the system
+    // Player_management.insert({1001, P1});
+    // Player_management.insert({1002, P2});
+    // Player_management.insert({1003, P3});
+    // Player_management.insert({1004, P4});
 
-    auto player = Player_management.find(1003);
+    // auto player = Player_management.find(1003);
 
-    if (player != Player_management.end()) {
-        player->second.show();
-    }
+    // if (player != Player_management.end()) {
+    //     player->second.show();
+    // }
     
+    ManagementSystem Lobby1;
+    Lobby1.add_player(P1);
+    Lobby1.add_player(P2);
+    Lobby1.search_player_by_ID(1001);
+    Lobby1.remove_player(1001);
+    Lobby1.search_player_by_ID(1001);
 }
 
