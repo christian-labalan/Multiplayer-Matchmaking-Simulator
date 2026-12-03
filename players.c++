@@ -11,21 +11,12 @@ void divider() {
     }
 
     std::cout << "|" << std::endl;
-}
+};
 
-class PlayerManager{
-    private:
-        std::unordered_map<int, Player> Player_management;
-
-    public:
-        PlayerManager() {
-
-        };
-    
-        void add_Player(const)
-}
-
+// Player profile
 class Player{
+
+    // Information data of a player
     private:
         int ID;
         std::string Username;
@@ -33,7 +24,7 @@ class Player{
         std::string Region;
 
     public:
-
+        // Default player
         Player() {
             ID = 0;
             Username = "N/A";
@@ -41,7 +32,7 @@ class Player{
             Region = "N/A";
         }
 
-    // Constructors
+    // Constructor, if a user is being made
         Player(int UID, std::string Input_Username, std::string Input_Region) {
             ID = UID;
             Username = Input_Username;
@@ -51,14 +42,17 @@ class Player{
 
     // Member Function
 
+        // Updating Skill Rating
         void updateSkillRating(float amount) {
             Skill_Rating = Skill_Rating + amount;
         }
 
+        // Initialization of skill rating?
         void setSkillRating(float amount) {
             Skill_Rating = amount;
         }
 
+        // Publicly show user data
         void show() {
             divider();
             std::cout << "ID: " << ID << std::endl;
@@ -67,6 +61,23 @@ class Player{
             std::cout << "Region: " << Region << std::endl;
             divider();
         }
+};
+
+// Central Management System for all the users
+class ManagementSystem{
+    private:
+        std::unordered_map<int, Player> Player_management;
+
+    public:
+        ManagementSystem() {
+
+        };
+    
+        void add_player(const Player& player);
+        void remove_player(int ID);
+        void search_player_by_ID(int ID);
+        void update_player(int ID);
+        void display_player();
 };
 
 int main() {
